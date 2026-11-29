@@ -171,7 +171,16 @@ td.tm{white-space:nowrap;font-size:15px}
 .pk-g.c button{height:38px;padding:0;background:var(--sw);border:3px solid rgba(255,255,255,.45)}
 .pk-g.c button.on{border-color:#fff;box-shadow:0 0 0 3px #ffd43b}
 .pk-horn{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:12px;padding:8px;font-size:17px;margin-bottom:2px}
-.pad-msg{font-size:19px;min-height:60px;display:grid;place-content:center;line-height:1.3}.pad-msg small{opacity:.75}
+.pad-msg{font-size:19px;min-height:60px;display:grid;place-content:center;line-height:1.3}
+.pad.fp .pad-btn{display:none}.pad.fp .pad-rank{font-size:clamp(28px,8vw,44px)}.pad.fp .pad-msg{min-height:48px;font-size:17px}
+.pad-pal{width:100%;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;justify-content:center}
+.pp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pp-g button:nth-child(4),.pp-g button:nth-child(5){grid-column:span 1}
+.pad-pal button{position:relative;overflow:hidden;font:inherit;color:#fff;border:4px solid #fff;border-radius:18px;background:linear-gradient(160deg,#4c6ef5,#3b5bdb);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+.pad-pal button em{font-style:normal;font-size:clamp(30px,10vw,46px);line-height:1.1;text-shadow:none}.pad-pal button span{font-size:clamp(14px,4vw,18px)}
+.pad-pal button:disabled{background:#565664;opacity:.6}.pad-pal button.hit{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}.pad-pal button.warn{animation:padp .4s infinite alternate;border-color:#ffd43b}
+.pad-pal button u{position:absolute;left:0;bottom:0;height:7px;background:#ffd43b;width:0}
+.pp-ult{min-height:clamp(96px,17vh,150px);background:linear-gradient(135deg,#3b5bdb,#7048e8)!important;justify-content:center}.pp-ult:disabled{background:#3d3d4a!important;opacity:.75}.pp-ult.on{animation:padp .5s infinite alternate;border-color:#ffd43b}
+.pp-ult em{font-size:clamp(40px,13vw,60px)!important}.pp-ult small{font-size:13px;opacity:.9}.pp-ult u{height:10px!important;background:linear-gradient(90deg,#7fe9ff,#ffd43b)!important}.pad-msg small{opacity:.75}
 .padbar{position:fixed;left:8px;right:8px;top:8px;z-index:55;background:rgba(43,43,51,.93);color:#fff;border-radius:14px;padding:8px 14px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Jua','Malgun Gothic',sans-serif;text-align:center}
 .kfinal{z-index:5;position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);font-size:clamp(60px,11vw,140px);font-style:italic;color:#ffd43b;-webkit-text-stroke:4px #4a3b52;text-shadow:0 8px 0 #4a3b52;pointer-events:none;transition:transform .35s;white-space:nowrap}
 .kfinal.show{transform:translate(-50%,-50%) scale(1)}
@@ -1685,19 +1694,34 @@ const zone=typeof m[8]==='string'?m[8]:((typeof CUPK!=='undefined'&&CUPK.ZN[m[8]
 let rank='',info='',gap='',em='',lab='',msg='',on=false,dis=true,bar=0;
 if(ph==='lobby'){rank=pl.fl?'<span class="sm">✈️ 내 비행기를 골라요!</span>':pl.g?'<span class="sm">🎨 내 캐릭터를 골라요!</span>':'<span class="sm">참가 확정! 🎉</span>';info='선생님이 출발시키면 시작해요';em='📣';lab='빵빵! (연결 확인)';msg=(pl.g||pl.fl)?'버튼을 누르면 큰 화면에 내 이름이 반짝여요.<br>화면을 끄지 말고 기다려 주세요.':'버튼을 누르면 큰 화면의 내 카트가 폴짝 뛰어요.<br>화면을 끄지 말고 기다려 주세요.';on=true;dis=false}
 else if(ph==='intro'){rank='<span class="sm">🎤 선수 소개 중!</span>';info='곧 출발해요';em='🎤';lab='준비';msg='큰 화면을 보세요!<br>내 차례에 멋지게 등장해요 😎'}
-else if(ph==='count'){rank='<span class="sm">곧 출발! 🚦</span>';info=`${n}명 · ${pl.lp}바퀴`;em='🏎️';lab='준비';msg='아이템 상자(?)를 먹으면 이 버튼이 켜져요'}
+else if(ph==='count'){rank='<span class="sm">곧 출발! 🚦</span>';info=pl.fl?`${n}명 · 센텀 → 북항`:`${n}명 · ${pl.lp}바퀴`;em='🏎️';lab='준비';msg=pl.pal?'출발하면 아이템 5가지와 ⚡필살기 버튼이 나와요':'아이템 상자(?)를 먹으면 이 버튼이 켜져요'}
 else if(ph==='done'||(fl&1)){rank=`<b>${pos}</b><small>위 ${ph==='done'?'· 최종':'골인!'}</small>`;info=ph==='done'?`${n}명 중 ${pos}위`:(pl.fl?'🏁 다른 비행기를 기다리는 중':'🏁 다른 카트를 기다리는 중');em=pos===1?'🏆':'🏁';lab=pos===1?'1등!':'골인';msg=pos===1?'축하해요! 🎉':'수고했어요!'}
 else{rank=`<b>${pos}</b><small>위 / ${n}명</small>`;info=(pl.kg||pl.fl)?(zone?'📍 '+zone:'달리는 중!'):`LAP ${m[7]}/${pl.lp}${zone?' · 📍 '+zone:''}`;gap=(m[10]>=0?`앞차 ${m[10]}m`:'내가 선두!')+(m[11]>=0?` · 뒤차 ${m[11]}m`:'')+(pl.g?`  ${'●'.repeat(Math.max(0,m[12]))}${'○'.repeat(Math.max(0,(pl.mu||3)-m[12]))}`:'');
   if(it&&!PAD.wait){const I=(pl.fl&&PADF[it])||(pl.kg&&PADK[it])||(pl.g&&PADG[it])||PADI[it]||['❓',it,''];em=I[0];lab=I[1];msg=I[2]+'<br><small>원할 때 누르세요 · 쓰기 전엔 새 상자를 못 먹어요'+(pl.g?` · 남은 횟수 ${m[12]}번`:'')+'</small>';on=true;dis=false;bar=0}
   else if(pl.g&&m[12]<=0&&!PAD.wait){em='🤖';lab='자동 주행';msg='아이템 '+(pl.mu||3)+'번을 모두 썼어요.<br>이제부터는 자동으로 달려요.'}
   else{em=PAD.wait?((pl.fl&&PADF[PAD.wait])||(pl.kg&&PADK[PAD.wait])||(pl.g&&PADG[PAD.wait])||PADI[PAD.wait]||['✨'])[0]:'❔';lab=PAD.wait?'사용!':'아이템 없음';msg=(fl&2)?'🌀 으악! 미끄러지는 중...':(fl&8)?'🚀 부스터 가속 중!':(fl&4)?(pl.kg?'⭐ 무적 별 효과 중!':pl.fl?'🛡️ 방어막 켜짐':'🛡️ 방패 켜짐'):(pl.fl?'하늘의 ? 상자를 먹으면 버튼이 켜져요':pl.kg?'아이템 상자를 먹으면 버튼이 켜져요':pl.g?'물음표 상자를 먹으면 버튼이 켜져요':'노란 ? 상자를 먹으면 버튼이 켜져요')}
+  if(pl.pal){em='✈️';lab='';msg=m[16]?esc(m[16]):(fl&2)?'🌀 으악! 휘청이는 중...':(fl&8)?'🔥 부스터 가속 중!':(fl&4)?'🛡️ 방어막 켜짐':'아이템을 필요할 때마다 눌러요 (잠깐 쉬었다 다시 써져요)';}
   if(warn)msg=(pl.fl?'🚨 미사일·갈매기가 날아와요!':pl.g?'🚨 물풍선이 날아와요!':'🚨 로켓이 날아와요!')+(it==='shield'&&!PAD.wait?' 지금 방패를 켜요!':'')}
-padPick(el,pl,m,ph==='lobby'&&!!(pl.g||pl.fl)&&!!PAD.an&&!!PAD.cl);set('pdr',rank);set('pdi',info);set('pdg',gap);set('pde',em);set('pdl',lab);set('pdm',msg);b.disabled=dis;b.classList.toggle('on',on);$('#pdu').style.width=(bar*100).toFixed(0)+'%'}
+padPick(el,pl,m,ph==='lobby'&&!!(pl.g||pl.fl)&&!!PAD.an&&!!PAD.cl);padPal(el,pl,m,!!pl.pal&&ph==='run'&&!(fl&1));set('pdr',rank);set('pdi',info);set('pdg',gap);set('pde',em);set('pdl',lab);set('pdm',msg);b.disabled=dis;b.classList.toggle('on',on);$('#pdu').style.width=(bar*100).toFixed(0)+'%'}
 
 /* ---------- 🌉 광안대교 카트: gwangan.html(같은 폴더)을 전체 화면으로 띄우고, 휴대폰 조종은 같은 연결 채널을 써요 ---------- */
 const PADF={boost:['🔥','부스터','2초 동안 빨라져요 · 직선에서 쓰면 좋아요'],smoke:['💨','연막 뿌리기','내 뒤에 연막을 남겨요 · 뒤 비행기가 바짝 붙었을 때!'],missile:['🚀','미사일 발사','바로 앞 비행기 1대를 맞혀요'],shield:['🛡️','방어막 켜기','5초 동안 한 번 막아 줘요 · 미사일·연막·갈매기 막기!'],gull:['🐦','갈매기 떼','1등 비행기에게 갈매기 떼를 보내 느리게 해요']};
 const PADK={bolt:['⚡','번개 치기','앞선 친구들 3명이 느려져요'],star:['⭐','무적 별','3초 동안 장애물이 안 통해요 · 장애물 앞에서 누르세요'],rocket:['🚀','로켓 부스트','2초 동안 빨라져요 · 직선에서 쓰면 좋아요']};
 const PADG={boost:['🚀','부스터','2초 동안 빨라져요 · 직선에서 쓰면 좋아요'],banana:['🍌','바나나 놓기','내 뒤에 바나나를 놓아요 · 뒤차가 바짝 붙었을 때!'],balloon:['💧','물풍선 던지기','바로 앞 카트 1대에게 던져요'],shield:['🛡️','방패 켜기','5초 동안 한 번 막아 줘요 · 물풍선·바나나 막기!'],jump:['🦘','점프','공사콘·물웅덩이를 뛰어넘어요']};
+
+/* 부산 하늘 비행: 아이템 5종을 필요할 때마다 · 필살기 게이지 */
+function padPal(el,pl,m,show){let p=$('#pdf');
+  if(!show){if(p)p.remove();el.classList.remove('fp');return}
+  el.classList.add('fp');
+  if(!p){p=document.createElement('div');p.id='pdf';p.className='pad-pal';
+    p.innerHTML='<div class="pp-g">'+['boost','missile','smoke','shield','gull'].map(k=>'<button data-it="'+k+'"><em>'+PADF[k][0]+'</em><span>'+PADF[k][1].split(' ')[0]+'</span><u></u></button>').join('')+'</div><button class="pp-ult" data-it="ult"><em>⚡</em><span>필살기 · 번개 회오리</span><small>1등을 무너뜨려요!</small><u></u></button>';
+    el.insertBefore(p,$('#pdm'));
+    p.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||!PAD.rt)return;e.preventDefault();const it=b.dataset.it;
+      PAD.rt.send('use',{c:PAD.cid,it});PAD.lc=PAD.lc||{};PAD.lc[it]=performance.now();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),160);try{navigator.vibrate&&navigator.vibrate(it==='ult'?[60,40,120]:35)}catch(x){}})}
+  const cds=String(m[15]||'').split(',').map(Number),K=['boost','smoke','missile','shield','gull'],now=performance.now();
+  p.querySelectorAll('.pp-g button').forEach(b=>{const k=b.dataset.it,i=K.indexOf(k),cd=(cds[i]||0)/10,loc=PAD.lc&&PAD.lc[k]&&now-PAD.lc[k]<500;const busy=cd>0||loc;b.disabled=!!busy;b.querySelector('u').style.width=busy?Math.min(100,cd/8*100)+'%':'0%';b.classList.toggle('warn',k==='shield'&&!busy&&!!(m[6]&16))});
+  const g=+m[14]||0,u=p.querySelector('.pp-ult');u.disabled=g<100;u.classList.toggle('on',g>=100);u.querySelector('u').style.width=g+'%';u.querySelector('small').textContent=g>=100?'⚡ 준비 완료! 지금 눌러요!':'게이지 '+g+'% · 상자를 먹으면 빨리 차요';
+}
 /* 대기실에서 캐릭터(동물)와 카트 색 고르기: 고른 값은 큰 화면에 바로 나타나요 */
 function padPick(el,pl,m,show){
   let box=$('#pdk');
