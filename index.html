@@ -177,7 +177,7 @@ td.tm{white-space:nowrap;font-size:15px}
 .pp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pp-g button:nth-child(4),.pp-g button:nth-child(5){grid-column:span 1}
 .pad-pal button{position:relative;overflow:hidden;font:inherit;color:#fff;border:4px solid #fff;border-radius:18px;background:linear-gradient(160deg,#4c6ef5,#3b5bdb);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
 .pad-pal button em{font-style:normal;font-size:clamp(30px,10vw,46px);line-height:1.1;text-shadow:none}.pad-pal button span{font-size:clamp(14px,4vw,18px)}
-.pad-pal button:disabled{background:#565664;opacity:.6}.pad-pal button.hit{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}.pad-pal button.warn{animation:padp .4s infinite alternate;border-color:#ffd43b}
+.pad-pal button:disabled{background:#3d3d4a;opacity:.5;border-color:#77778a}.pad-pal button:disabled em{filter:grayscale(1);opacity:.55}.pad-pal button i{font-style:normal;font-size:11px;opacity:.8;display:none}.pad-pal button:disabled i{display:block}.pad-pal button.own{box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 0 3px #ffd43b inset}.pad-pal button.new{animation:ppn .35s 4 alternate}@keyframes ppn{to{transform:scale(1.12);background:#ffd43b;color:#222}}.pp-t{font-size:16px;opacity:.9}.pp-t small{opacity:.7;margin-left:6px}.pad-pal button.hit{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}.pad-pal button.warn{animation:padp .4s infinite alternate;border-color:#ffd43b}
 .pad-pal button u{position:absolute;left:0;bottom:0;height:7px;background:#ffd43b;width:0}
 .pp-ult{min-height:clamp(96px,17vh,150px);background:linear-gradient(135deg,#3b5bdb,#7048e8)!important;justify-content:center}.pp-ult:disabled{background:#3d3d4a!important;opacity:.75}.pp-ult.on{animation:padp .5s infinite alternate;border-color:#ffd43b}
 .pp-ult em{font-size:clamp(40px,13vw,60px)!important}.pp-ult small{font-size:13px;opacity:.9}.pp-ult u{height:10px!important;background:linear-gradient(90deg,#7fe9ff,#ffd43b)!important}.pad-msg small{opacity:.75}
@@ -1694,13 +1694,13 @@ const zone=typeof m[8]==='string'?m[8]:((typeof CUPK!=='undefined'&&CUPK.ZN[m[8]
 let rank='',info='',gap='',em='',lab='',msg='',on=false,dis=true,bar=0;
 if(ph==='lobby'){rank=pl.fl?'<span class="sm">✈️ 내 비행기를 골라요!</span>':pl.g?'<span class="sm">🎨 내 캐릭터를 골라요!</span>':'<span class="sm">참가 확정! 🎉</span>';info='선생님이 출발시키면 시작해요';em='📣';lab='빵빵! (연결 확인)';msg=(pl.g||pl.fl)?'버튼을 누르면 큰 화면에 내 이름이 반짝여요.<br>화면을 끄지 말고 기다려 주세요.':'버튼을 누르면 큰 화면의 내 카트가 폴짝 뛰어요.<br>화면을 끄지 말고 기다려 주세요.';on=true;dis=false}
 else if(ph==='intro'){rank='<span class="sm">🎤 선수 소개 중!</span>';info='곧 출발해요';em='🎤';lab='준비';msg='큰 화면을 보세요!<br>내 차례에 멋지게 등장해요 😎'}
-else if(ph==='count'){rank='<span class="sm">곧 출발! 🚦</span>';info=pl.fl?`${n}명 · 센텀 → 북항`:`${n}명 · ${pl.lp}바퀴`;em='🏎️';lab='준비';msg=pl.pal?'출발하면 아이템 5가지와 ⚡필살기 버튼이 나와요':'아이템 상자(?)를 먹으면 이 버튼이 켜져요'}
+else if(ph==='count'){rank='<span class="sm">곧 출발! 🚦</span>';info=pl.fl?`${n}명 · 센텀 → 북항`:`${n}명 · ${pl.lp}바퀴`;em='🏎️';lab='준비';msg=pl.pal?'? 상자를 지나 아이템을 모으고, 원할 때 써요 · ⚡필살기는 게이지가 차면!':'아이템 상자(?)를 먹으면 이 버튼이 켜져요'}
 else if(ph==='done'||(fl&1)){rank=`<b>${pos}</b><small>위 ${ph==='done'?'· 최종':'골인!'}</small>`;info=ph==='done'?`${n}명 중 ${pos}위`:(pl.fl?'🏁 다른 비행기를 기다리는 중':'🏁 다른 카트를 기다리는 중');em=pos===1?'🏆':'🏁';lab=pos===1?'1등!':'골인';msg=pos===1?'축하해요! 🎉':'수고했어요!'}
 else{rank=`<b>${pos}</b><small>위 / ${n}명</small>`;info=(pl.kg||pl.fl)?(zone?'📍 '+zone:'달리는 중!'):`LAP ${m[7]}/${pl.lp}${zone?' · 📍 '+zone:''}`;gap=(m[10]>=0?`앞차 ${m[10]}m`:'내가 선두!')+(m[11]>=0?` · 뒤차 ${m[11]}m`:'')+(pl.g?`  ${'●'.repeat(Math.max(0,m[12]))}${'○'.repeat(Math.max(0,(pl.mu||3)-m[12]))}`:'');
   if(it&&!PAD.wait){const I=(pl.fl&&PADF[it])||(pl.kg&&PADK[it])||(pl.g&&PADG[it])||PADI[it]||['❓',it,''];em=I[0];lab=I[1];msg=I[2]+'<br><small>원할 때 누르세요 · 쓰기 전엔 새 상자를 못 먹어요'+(pl.g?` · 남은 횟수 ${m[12]}번`:'')+'</small>';on=true;dis=false;bar=0}
   else if(pl.g&&m[12]<=0&&!PAD.wait){em='🤖';lab='자동 주행';msg='아이템 '+(pl.mu||3)+'번을 모두 썼어요.<br>이제부터는 자동으로 달려요.'}
   else{em=PAD.wait?((pl.fl&&PADF[PAD.wait])||(pl.kg&&PADK[PAD.wait])||(pl.g&&PADG[PAD.wait])||PADI[PAD.wait]||['✨'])[0]:'❔';lab=PAD.wait?'사용!':'아이템 없음';msg=(fl&2)?'🌀 으악! 미끄러지는 중...':(fl&8)?'🚀 부스터 가속 중!':(fl&4)?(pl.kg?'⭐ 무적 별 효과 중!':pl.fl?'🛡️ 방어막 켜짐':'🛡️ 방패 켜짐'):(pl.fl?'하늘의 ? 상자를 먹으면 버튼이 켜져요':pl.kg?'아이템 상자를 먹으면 버튼이 켜져요':pl.g?'물음표 상자를 먹으면 버튼이 켜져요':'노란 ? 상자를 먹으면 버튼이 켜져요')}
-  if(pl.pal){em='✈️';lab='';msg=m[16]?esc(m[16]):(fl&2)?'🌀 으악! 휘청이는 중...':(fl&8)?'🔥 부스터 가속 중!':(fl&4)?'🛡️ 방어막 켜짐':'아이템을 필요할 때마다 눌러요 (잠깐 쉬었다 다시 써져요)';}
+  if(pl.pal){em='✈️';lab='';msg=m[16]?esc(m[16]):(fl&2)?'🌀 으악! 휘청이는 중...':(fl&8)?'🔥 부스터 가속 중!':(fl&4)?'🛡️ 방어막 켜짐':'하늘의 ? 상자를 지나면 아이템 칸이 색칠돼요 · 모았다가 원할 때 써요';}
   if(warn)msg=(pl.fl?'🚨 미사일·갈매기가 날아와요!':pl.g?'🚨 물풍선이 날아와요!':'🚨 로켓이 날아와요!')+(it==='shield'&&!PAD.wait?' 지금 방패를 켜요!':'')}
 padPick(el,pl,m,ph==='lobby'&&!!(pl.g||pl.fl)&&!!PAD.an&&!!PAD.cl);padPal(el,pl,m,!!pl.pal&&ph==='run'&&!(fl&1));set('pdr',rank);set('pdi',info);set('pdg',gap);set('pde',em);set('pdl',lab);set('pdm',msg);b.disabled=dis;b.classList.toggle('on',on);$('#pdu').style.width=(bar*100).toFixed(0)+'%'}
 
@@ -1714,13 +1714,14 @@ function padPal(el,pl,m,show){let p=$('#pdf');
   if(!show){if(p)p.remove();el.classList.remove('fp');return}
   el.classList.add('fp');
   if(!p){p=document.createElement('div');p.id='pdf';p.className='pad-pal';
-    p.innerHTML='<div class="pp-g">'+['boost','missile','smoke','shield','gull'].map(k=>'<button data-it="'+k+'"><em>'+PADF[k][0]+'</em><span>'+PADF[k][1].split(' ')[0]+'</span><u></u></button>').join('')+'</div><button class="pp-ult" data-it="ult"><em>⚡</em><span>필살기 · 번개 회오리</span><small>1등을 무너뜨려요!</small><u></u></button>';
+    p.innerHTML='<div class="pp-t">내 아이템 칸 <small>? 상자를 지나면 색칠돼요</small></div><div class="pp-g">'+['boost','missile','smoke','shield','gull'].map(k=>'<button data-it="'+k+'"><em>'+PADF[k][0]+'</em><span>'+PADF[k][1].split(' ')[0]+'</span><i>비어 있음</i></button>').join('')+'</div><button class="pp-ult" data-it="ult"><em>⚡</em><span>필살기 · 번개 회오리</span><small>1등을 무너뜨려요!</small><u></u></button>';
     el.insertBefore(p,$('#pdm'));
     p.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||!PAD.rt)return;e.preventDefault();const it=b.dataset.it;
-      PAD.rt.send('use',{c:PAD.cid,it});PAD.lc=PAD.lc||{};PAD.lc[it]=performance.now();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),160);try{navigator.vibrate&&navigator.vibrate(it==='ult'?[60,40,120]:35)}catch(x){}})}
-  const cds=String(m[15]||'').split(',').map(Number),K=['boost','smoke','missile','shield','gull'],now=performance.now();
-  p.querySelectorAll('.pp-g button').forEach(b=>{const k=b.dataset.it,i=K.indexOf(k),cd=(cds[i]||0)/10,loc=PAD.lc&&PAD.lc[k]&&now-PAD.lc[k]<500;const busy=cd>0||loc;b.disabled=!!busy;b.querySelector('u').style.width=busy?Math.min(100,cd/8*100)+'%':'0%';b.classList.toggle('warn',k==='shield'&&!busy&&!!(m[6]&16))});
-  const g=+m[14]||0,u=p.querySelector('.pp-ult');u.disabled=g<100;u.classList.toggle('on',g>=100);u.querySelector('u').style.width=g+'%';u.querySelector('small').textContent=g>=100?'⚡ 준비 완료! 지금 눌러요!':'게이지 '+g+'% · 상자를 먹으면 빨리 차요';
+      PAD.rt.send('use',{c:PAD.cid,it});PAD.lc=PAD.lc||{};PAD.lc[it]=performance.now();b.classList.add('hit');b.disabled=true;setTimeout(()=>b.classList.remove('hit'),160);try{navigator.vibrate&&navigator.vibrate(it==='ult'?[60,40,120]:35)}catch(x){}})}
+  const sp=String(m[15]||'').split('|'),bag=(sp[0]||'').split(',').map(Number),nw=sp[1]||'',K=['boost','smoke','missile','shield','gull'],now=performance.now();
+  if(nw&&nw!==PAD.nw){try{navigator.vibrate&&navigator.vibrate([70,40,70])}catch(x){}}PAD.nw=nw;
+  p.querySelectorAll('.pp-g button').forEach(b=>{const k=b.dataset.it,own=bag[K.indexOf(k)]===1&&!(PAD.lc&&PAD.lc[k]&&now-PAD.lc[k]<700);b.disabled=!own;b.classList.toggle('own',own);b.classList.toggle('new',own&&k===nw);b.classList.toggle('warn',k==='shield'&&own&&!!(m[6]&16))});
+  const g=+m[14]||0,u=p.querySelector('.pp-ult'),ul=g>=100&&!(PAD.lc&&PAD.lc.ult&&now-PAD.lc.ult<700);u.disabled=!ul;u.classList.toggle('on',ul);u.querySelector('u').style.width=g+'%';u.querySelector('small').textContent=ul?'⚡ 준비 완료! 지금 눌러요!':'게이지 '+g+'% · 시간이 지나면 차요 (뒤처질수록 빨리)';
 }
 /* 대기실에서 캐릭터(동물)와 카트 색 고르기: 고른 값은 큰 화면에 바로 나타나요 */
 function padPick(el,pl,m,show){
